@@ -1,14 +1,14 @@
 // Palitan mo ang mga ito
 const CONFIG = {
   creator: "Ronnel",
-  loveName: "Mahal",
+  loveName: "Futurewife",
   lines: [
     "Every day, I still can’t believe how lucky I am.",
     "Among countless stars and billions of years,",
     "being alive at the same time as you",
     "was so wonderfully unlikely.",
     "And yet, here I am, getting to know you.",
-    "I love you, FutureWife, more than the universe can hold.",
+    "I love you, Futurewife, more than the universe can hold.",
     "Happy Valentine’s Day ♥"
   ]
 };
