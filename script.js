@@ -1,14 +1,14 @@
-//
+// Palitan mo ang mga ito
 const CONFIG = {
-  creator: "RonnelDimaano",
-  loveName: "FutureWife",
+  creator: "Ang Pangalan Mo",
+  loveName: "Mahal",
   lines: [
     "Every day, I still can’t believe how lucky I am.",
     "Among countless stars and billions of years,",
     "being alive at the same time as you",
     "was so wonderfully unlikely.",
     "And yet, here I am, getting to know you.",
-    "I love you, FutureWife, more than the universe can hold.",
+    "I love you, {name}, more than the universe can hold.",
     "Happy Valentine’s Day ♥"
   ]
 };
@@ -17,7 +17,7 @@ const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 const line = document.getElementById("line");
 const button = document.getElementById("send");
-document.getElementById("Ronnel").textContent = "Designed by " + CONFIG.Creator;
+document.getElementById("credit").textContent = "Designed by " + CONFIG.creator;
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let w, h, gather = 0, index = 0;
