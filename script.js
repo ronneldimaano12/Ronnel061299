@@ -8,7 +8,7 @@ const CONFIG = {
     "being alive at the same time as you",
     "was so wonderfully unlikely.",
     "And yet, here I am, getting to know you.",
-    "I love you, {Future Wife}, more than the universe can hold.",
+    "I love you, Future Wife, more than the universe can hold.",
     "Happy Valentine’s Day ♥"
   ]
 };
