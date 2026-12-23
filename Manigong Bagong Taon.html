@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manigong Bagong Taon</title>
+<meta name="claude:search" content="A New Year greeting in Tagalog. Tap an envelope under bursting fireworks to open and read a New Year letter on a midnight sky.">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b0b2e;--red:#c8102e;--gold:#ffd166;--snow:#f7fbff;--green:#146b4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Nunito,sans-serif;background:radial-gradient(circle at 50% 0,#35206b,var(--night) 70%);color:var(--snow);text-align:center;overflow-x:hidden;display:flex;padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0)}
+h1,h2{font-family:'Berkshire Swash',Georgia,serif;font-weight:400}
+#box p{font-size:1.25rem}
+main{margin:auto;width:100%;max-width:520px;padding:24px 0;position:relative;z-index:1}
+h1{font-size:2.8rem;color:var(--gold)}
+.env{display:block;position:relative;width:min(300px,100%);height:200px;margin:56px auto 28px;background:var(--red);border-radius:10px;box-shadow:0 14px 30px #0006;animation:pop 2s infinite}
+.env::before{content:'';position:absolute;inset:0;background:#e0243f;clip-path:polygon(0 0,100% 0,50% 58%);border-radius:10px}
+.env span{position:absolute;top:82px;left:50%;transform:translateX(-50%);font-size:3rem}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible{outline:3px solid var(--gold)}
+@keyframes pop{50%{transform:scale(1.05)}}
+@keyframes show{from{opacity:0;transform:translateY(40px)}}
+.letter{animation:show .8s}
+[hidden]{display:none!important}
+.letter{background:var(--snow);color:#1d2b3a;border:6px double var(--green);border-radius:8px;padding:28px 22px}
+.letter h2{color:var(--red);font-size:2.2rem}
+.letter p{font-size:1.35rem;margin-top:16px;line-height:1.6}
+.flake{position:fixed;top:-20px;color:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.flake{display:none}}
+.lights{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #2f8f66}
+.lights i{width:11px;height:17px;margin-top:3px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:blink 1.4s infinite alternate}
+@keyframes blink{to{opacity:.35;box-shadow:none}}
+.parol{position:fixed;top:0;width:64px;transform-origin:top;animation:sway 3s ease-in-out infinite alternate;pointer-events:none}
+.parol::before{content:'';display:block;width:2px;height:60px;margin:auto;background:var(--gold)}
+.parol::after{content:'';display:block;height:64px;background:radial-gradient(#fff 8%,var(--gold) 30%,var(--red) 75%);clip-path:polygon(50% 0,62% 35%,100% 38%,70% 61%,80% 100%,50% 77%,20% 100%,30% 61%,0 38%,38% 35%)}
+@keyframes sway{from{rotate:-7deg}to{rotate:7deg}}
+.ground{position:fixed;bottom:0;left:-10%;right:-10%;height:60px;background:var(--snow);border-radius:50% 50% 0 0;pointer-events:none}
+.tree{position:fixed;bottom:36px;font-size:4.5rem;pointer-events:none}
+main{padding:120px 0 130px}
+#snd{position:fixed;z-index:2;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#ffffff2b;padding:10px 18px;border-radius:30px;font-size:1.05rem}
+.year{font:400 5rem 'Berkshire Swash',Georgia,serif;color:var(--gold);text-shadow:0 0 12px #ffb000,0 0 36px #ff6a00;animation:pop 2s infinite}
+main{padding:32px 0 90px}
+#finale{position:fixed;z-index:2;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--red);padding:10px 18px;border-radius:30px;font-size:1.05rem;font-weight:700}
+</style>
+</head>
+<body>
+<button id="finale">🎆 Grand finale</button>
+<button id="snd">🔇 Buksan ang tunog</button>
+<main>
+  <div class="year">2027</div>
+  <section id="box">
+    <h1>May sulat ka ngayong Bagong Taon</h1>
+    <button class="env" id="open" aria-label="Buksan ang sulat"><span>🎆</span></button>
+    <p>Pindutin ang sobre para buksan</p>
+  </section>
+  <section id="letter" class="letter" hidden>
+    <h2>Manigong Bagong Taon sa Inyong Lahat</h2>
+    <p>Salamat sa lahat ng alaala, tawanan, at tulong sa taong nagdaan.</p>
+    <p>Nawa'y ang bagong taon ay magdala ng mabuting kalusugan, masaganang biyaya, at bagong pag-asa.</p>
+    <p>Sama-sama nating salubungin ang 2027 nang may saya at pagmamahal. Pagpalain kayo ng Diyos!</p>
+    <p>Nagmamahal,<br>Ronnel ❤️</p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('open').onclick=()=>{$('box').hidden=true;$('letter').hidden=false};
+const cv=document.createElement('canvas');
+cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none';
+document.body.prepend(cv);
+const g=cv.getContext('2d');
+let W,H,rockets=[],sparks=[],next=0;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+size();addEventListener('resize',size);
+let ac,on=false,noise;
+function setOn(v){
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return;
+  if(!ac){
+    ac=new C();
+    noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
+    const d=noise.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  ac.resume();on=v;
+  $('snd').textContent=on?'🔊 May tunog':'🔇 Buksan ang tunog';
+}
+function fade(src,type,freq,vol,dur,when=0){
+  const f=ac.createBiquadFilter(),v=ac.createGain(),t=ac.currentTime+when;
+  f.type=type;f.frequency.value=freq;
+  v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);
+  src.connect(f).connect(v).connect(ac.destination);
+  src.start(t);src.stop(t+dur);
+}
+function hiss(type,freq,vol,dur,when){const s=ac.createBufferSource();s.buffer=noise;fade(s,type,freq,vol,dur,when)}
+function thump(){
+  const o=ac.createOscillator(),t=ac.currentTime;
+  o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(30,t+.5);
+  fade(o,'lowpass',200,.8,.6);
+}
+function boom(){
+  thump();
+  hiss('highpass',900,.5,.09);
+  hiss('lowpass',500,.8,.9);
+  hiss('lowpass',180,.7,2.2,.05);
+  hiss('lowpass',300,.25,1.2,.35);
+  for(let i=0;i<45;i++)hiss('bandpass',1800+Math.random()*4000,.08+Math.random()*.2,.025,.35+Math.random()*1.2);
+}
+function launch(x=W*(.1+Math.random()*.8)){
+  if(on){thump();hiss('bandpass',900,.04,.6)}
+  const y=H*(.12+Math.random()*.35);
+  rockets.push({x,y:H,ty:y,v:(H-y)/45});
+}
+function explode(x,y){
+  const h=Math.random()*360,ring=Math.random()<.3,two=Math.random()<.5;
+  if(on)boom();
+  const kind=Math.random();
+  g.globalCompositeOperation='lighter';
+  const glow=g.createRadialGradient(x,y,0,x,y,220);
+  glow.addColorStop(0,`hsla(${h},100%,70%,.45)`);glow.addColorStop(1,'transparent');
+  g.fillStyle=glow;g.fillRect(x-220,y-220,440,440);
+  if(kind<.2){
+    for(let i=0;i<90;i++){
+      const a=i/90*6.283;
+      sparks.push({x,y,vx:16*Math.sin(a)**3*.3,vy:-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*.3,life:1,d:.011,h:345});
+    }
+    return;
+  }
+  if(kind<.4){
+    for(let i=0;i<130;i++){
+      const a=Math.random()*6.283,v=Math.sqrt(Math.random())*4.5;
+      sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:.004+Math.random()*.004,h:42});
+    }
+    return;
+  }
+  for(let i=0;i<170;i++){
+    const a=Math.random()*6.283,v=ring?4.5:Math.sqrt(Math.random())*6;
+    sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,d:.008+Math.random()*.012,h:two&&i%2?h+150:h});
+  }
+}
+function line(x,y,px,py,color,w){g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke()}
+function tick(t){
+  g.globalCompositeOperation='destination-out';
+  g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';g.lineCap='round';
+  if(t>next){launch();if(Math.random()<.35)launch();next=t+500+Math.random()*600}
+  rockets=rockets.filter(r=>{
+    r.y-=r.v;line(r.x,r.y,r.x,r.y+r.v,'#ffe9a8',3);
+    if(r.y>r.ty)return true;
+    explode(r.x,r.y);return false;
+  });
+  sparks=sparks.filter(p=>{
+    const px=p.x,py=p.y;
+    p.vx*=.97;p.vy=p.vy*.97+.06;p.x+=p.vx;p.y+=p.vy;p.life-=p.d;
+    if(p.life<=0)return false;
+    const spark=p.life<.45&&Math.random()<.12;
+    line(p.x,p.y,px,py,spark?'#fff':`hsla(${p.h},100%,${55+p.life*30}%,${p.life})`,spark?4:2.5);
+    return true;
+  });
+  requestAnimationFrame(tick);
+}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  requestAnimationFrame(tick);
+  addEventListener('pointerdown',e=>launch(e.clientX));
+}
+$('snd').onclick=()=>setOn(!on);
+$('finale').onclick=()=>{
+  setOn(true);
+  for(let i=0;i<14;i++)setTimeout(()=>{launch();if(i%3==0)launch()},i*220);
+};
+$('open').addEventListener('click',()=>setOn(true));
+</script>
+</body>
+</html>
