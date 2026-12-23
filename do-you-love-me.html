@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do you love me?</title>
+<meta name="claude:search" content="A playful pink love question page. The No button runs away when you try to tap it, and Yes shows a beating heart and then a happy surprise.">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fddde6;--ink:#2b1a22;--btn:#e8446f;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#3a1d29;--ink:#ffe8ee}}
+:root[data-theme=dark]{--bg:#3a1d29;--ink:#ffe8ee}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Quicksand,system-ui,sans-serif;display:grid;place-items:center;text-align:center;overflow:hidden}
+.face{font-size:6rem;line-height:1.3}
+h1{font-size:2rem;margin:.5rem 1rem 1.5rem}
+.row{display:flex;gap:16px;justify-content:center;height:48px}
+button{font:700 1.1rem Quicksand,system-ui,sans-serif;background:var(--btn);color:#fff;border:0;border-radius:99px;padding:0 28px;height:48px;cursor:pointer}
+#no{transition:left .15s,top .15s}
+.heart{font-size:5rem;animation:beat .7s infinite}
+@keyframes beat{50%{transform:scale(1.35)}}
+[hidden]{display:none!important}
+.face{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+#res:not([hidden]) h1,#res:not([hidden]) .face{animation:pop .7s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+main{position:relative;z-index:1}
+.fx{position:fixed;pointer-events:none;left:0;top:0}
+@media(prefers-reduced-motion:reduce){.face,.heart,#res *{animation:none!important}}
+body{background:radial-gradient(circle at 20% 15%,#fff8 0,transparent 35%),radial-gradient(circle at 85% 80%,#ff8fb066 0,transparent 45%),linear-gradient(160deg,var(--bg),#f7a8c2 140%)}
+main{width:min(86vw,360px);padding:28px 16px 34px;border-radius:32px;background:linear-gradient(145deg,#ffffffb3,#ffffff40);border:1px solid #fff9;box-shadow:0 30px 60px -20px #8c1f4a80,0 8px 18px #8c1f4a26,inset 0 2px 1px #fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) main{background:linear-gradient(145deg,#ffffff26,#ffffff0d);border-color:#fff3;box-shadow:0 30px 60px -20px #000}}
+:root[data-theme=dark] main{background:linear-gradient(145deg,#ffffff26,#ffffff0d);border-color:#fff3;box-shadow:0 30px 60px -20px #000}
+.face{filter:drop-shadow(0 14px 8px #6b163866)}
+h1{text-shadow:0 2px 0 #ffffff55}
+#yes,#no{background:linear-gradient(#ff8fab,#e8446f 55%,#c92a57);box-shadow:inset 0 2px 2px #fff9,0 6px 0 #9d1c41,0 14px 18px #8c1f4a66;text-shadow:0 1px 2px #0005}
+#yes:active{translate:0 5px;box-shadow:inset 0 2px 2px #fff9,0 1px 0 #9d1c41}
+#mus{box-shadow:0 6px 14px #8c1f4a55}
+.heart svg{width:140px;filter:drop-shadow(0 18px 14px #7a0b2c80)}
+</style></head><body>
+<button id="mus" style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2">🔇 Music</button>
+<div style="position:fixed;left:14px;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-weight:700;font-size:.9rem;z-index:2">Made by Ronnel Dimaano</div>
+<details id="ed" style="position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:5;text-align:right;font-weight:700"><summary style="cursor:pointer;list-style:none">✏️ Edit</summary>
+<div style="display:grid;gap:8px;text-align:left;margin-top:8px;padding:14px;width:240px;background:var(--bg);border-radius:16px;box-shadow:0 10px 30px #0006">
+<label>Question <input id="eq" style="width:100%"></label>
+<label>Answer after Yes <input id="ea" style="width:100%"></label>
+<label>Color <input id="ec" type="color" value="#fddde6"></label>
+<label>Photo <input id="ep" type="file" accept="image/*" style="width:100%"></label>
+<label>Music <input id="em" type="file" accept="audio/*" style="width:100%"></label></div></details>
+<main id="ask"><div class="face">🐰🐻</div><h1>Do you love me?</h1>
+<div class="row"><button id="yes">Yes</button><button id="no">No</button></div></main>
+<div id="load" class="heart" hidden><svg viewBox="0 0 100 90" aria-label="Loading"><defs><radialGradient id="g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9bae"/><stop offset=".45" stop-color="#e81e4d"/><stop offset="1" stop-color="#8d0024"/></radialGradient></defs><path fill="url(#g)" d="M50 88C20 66 3 50 3 28C3 13 14 3 27 3c10 0 19 6 23 15C54 9 63 3 73 3c13 0 24 10 24 25c0 22-17 38-47 60z"/><ellipse cx="26" cy="21" rx="13" ry="7" transform="rotate(-35 26 21)" fill="#fff" opacity=".55"/></svg></div>
+<main id="res" hidden aria-live="polite"><div class="face">🥰🫂</div><h1>I knew it 😍!</h1></main>
+<script>
+const $=id=>document.getElementById(id),no=$('no');
+let ac,timer,n=0;
+const tune=[523,659,784,659,440,523,659,523,349,440,523,440,392,494,587,494];
+function note(){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.type='triangle';o.frequency.value=tune[n++%tune.length];
+ g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.7)}
+let song;
+function play(){try{if(!timer){if(song){song.play();timer=1}else{ac=ac||new AudioContext();ac.resume();timer=setInterval(note,330)}$('mus').textContent='🔊 Music'}}catch(e){}}
+let started=false;
+document.addEventListener('click',e=>{if(e.target.id==='mus'){if(timer){clearInterval(timer);if(song)song.pause();timer=0;$('mus').textContent='🔇 Music'}else play()}else if(!started)play();started=true});
+function run(e){e.preventDefault();
+ const w=no.offsetWidth,h=no.offsetHeight,y=$('yes').getBoundingClientRect();
+ let x,t,i=0;
+ do{x=8+Math.random()*(innerWidth-w-16);t=60+Math.random()*(innerHeight-h-120)}
+ while(i++<50&&x<y.right+20&&x+w>y.left-20&&t<y.bottom+20&&t+h>y.top-20);
+ Object.assign(no.style,{position:'fixed',left:x+'px',top:t+'px'});}
+['pointerenter','pointerdown','click'].forEach(n=>no.addEventListener(n,run));
+$('yes').onclick=()=>{$('ask').hidden=true;no.hidden=true;$('load').hidden=false;
+ setTimeout(()=>{$('load').hidden=true;$('res').hidden=false;burst();fireworks()},3000)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fx(frames,ms){if(calm)return;const s=document.createElement('span');s.className='fx';s.setAttribute('aria-hidden','true');
+ s.textContent=['💖','💕','🌸','✨'][Math.random()*4|0];s.style.fontSize=14+Math.random()*22+'px';
+ document.body.append(s);s.animate(frames,{duration:ms,easing:'ease-out',fill:'both'}).onfinish=()=>s.remove()}
+setInterval(()=>{const x=Math.random()*innerWidth;
+ fx([{transform:`translate(${x}px,${innerHeight}px)`,opacity:.8},{transform:`translate(${x+40}px,-50px) rotate(30deg)`,opacity:0}],6000)},450);
+function burst(){const cx=innerWidth/2,cy=innerHeight/2;
+ for(let i=0;i<60;i++){const a=Math.random()*6.28,r=80+Math.random()*260;
+ fx([{transform:`translate(${cx}px,${cy}px) scale(.3)`,opacity:1},{transform:`translate(${cx+Math.cos(a)*r}px,${cy+Math.sin(a)*r}px) rotate(${a*60}deg)`,opacity:0}],1800)}}
+function fireworks(){if(calm)return;const c=document.createElement('canvas'),x=c.getContext('2d');c.className='fx';c.style.cssText='width:100%;height:100%;z-index:3';document.body.append(c);
+ const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);let p=[],f=0;
+ (function draw(){if(f++%35===0){const cx=c.width*(.15+Math.random()*.7),cy=c.height*(.1+Math.random()*.4),hue=Math.random()*360;
+   for(let i=0;i<70;i++){const a=i/70*6.283,s=1.5+Math.random()*3.5;p.push({x:cx,y:cy,u:Math.cos(a)*s,v:Math.sin(a)*s,l:1,h:hue})}}
+  x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over';
+  p=p.filter(q=>q.l>0);for(const q of p){q.x+=q.u;q.y+=q.v;q.u*=.97;q.v=q.v*.97+.05;q.l-=.014;
+   x.fillStyle=`hsla(${q.h},100%,55%,${Math.max(q.l,0)})`;x.beginPath();x.arc(q.x,q.y,2.5,0,6.283);x.fill()}
+  requestAnimationFrame(draw)})()}
+$('eq').oninput=e=>document.querySelector('#ask h1').textContent=e.target.value||'Do you love me?';
+$('ea').oninput=e=>document.querySelector('#res h1').textContent=e.target.value||'I knew it 😍!';
+$('ec').oninput=e=>{const v=e.target.value,r=document.documentElement.style,l=[1,3,5].reduce((s,i,k)=>s+parseInt(v.substr(i,2),16)*[.3,.6,.1][k],0);r.setProperty('--bg',v);r.setProperty('--ink',l>128?'#2b1a22':'#fff')};
+$('ep').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);document.querySelectorAll('.face').forEach(d=>{const i=new Image();i.src=u;i.alt='';i.style.cssText='width:180px;height:180px;object-fit:cover;border-radius:24px';d.replaceChildren(i)})};
+$('em').onchange=e=>{const f=e.target.files[0];if(!f)return;if(timer){clearInterval(timer);if(song)song.pause();timer=0}song=new Audio(URL.createObjectURL(f));song.loop=true;started=true;play()};
+</script></body></html>
