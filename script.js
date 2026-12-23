@@ -17,7 +17,7 @@ const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 const line = document.getElementById("line");
 const button = document.getElementById("send");
-document.getElementById("credit").textContent = "Designed by " + CONFIG.Creator;
+document.getElementById("credit").textContent = "Designed by RonnelDimaano " + CONFIG.Creator;
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let w, h, gather = 0, index = 0;
