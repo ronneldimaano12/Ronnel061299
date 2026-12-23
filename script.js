@@ -1,7 +1,7 @@
 // Palitan mo ang mga ito
 const CONFIG = {
-  creator: "Ang Pangalan Mo",
-  loveName: "Mahal",
+  creator: "Ronnel Dimaano",
+  loveName: "Future Wife",
   lines: [
     "Every day, I still can’t believe how lucky I am.",
     "Among countless stars and billions of years,",
@@ -17,7 +17,7 @@ const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 const line = document.getElementById("line");
 const button = document.getElementById("send");
-document.getElementById("credit").textContent = "Designed by " + CONFIG.creator;
+document.getElementById("credit").textContent = "Designed by " + CONFIG.Ronnel Dimaano;
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let w, h, gather = 0, index = 0;
