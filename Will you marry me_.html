@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Will you marry me?</title>
+<meta name="claude:search" content="An interactive proposal page asking “Will you marry me?”. The card runs away from the No button, and Yes sets off colorful fireworks with a heart burst on a night sky.">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 110%,#3a1656,#0b0830 55%,#04021a) #04021a;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,82vw);box-sizing:border-box;padding:30px 20px;text-align:center;border-radius:14px;background:#0d0930;border:1px solid #4b3fb0;box-shadow:0 0 34px #6a4cff66;transition:left .25s ease,top .25s ease}
+h1{margin:0 0 22px;font-size:1.65rem;text-shadow:0 0 14px #a58bff}
+button{font:600 1rem system-ui,sans-serif;color:#fff;background:#241d52;border:0;border-radius:99px;padding:11px 28px;margin:0 7px;cursor:pointer}
+#yes:hover,#yes:focus-visible{background:#0b8f9c;box-shadow:0 0 22px #27e8ff}
+#msg{position:fixed;left:0;right:0;top:12%;text-align:center;font:700 clamp(2rem,9vw,4rem) Georgia,serif;text-shadow:0 0 24px #ff4fa3;pointer-events:none;padding:0 16px}
+#again{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom,0px));transform:translateX(-50%)}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 25%,#ff2e6355,transparent 45%),radial-gradient(circle at 85% 70%,#b026ff55,transparent 45%);animation:love 5s ease-in-out infinite alternate}
+@keyframes love{to{filter:hue-rotate(40deg);opacity:.5;transform:scale(1.2)}}
+#card{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{border-color:#ff2e63;box-shadow:0 0 22px #ff2e63aa,0 0 60px #b026ff55}to{border-color:#ffb347;box-shadow:0 0 36px #ff4fd8cc,0 0 80px #ff2e6366}}
+h1{background:linear-gradient(90deg,#ff5c7a,#ff9ae0,#ffd36e,#ff5c7a);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:200%}}
+#yes{background:#e8175d}
+@media(prefers-reduced-motion:reduce){body::before,#card,h1{animation:none}}
+#card::before{content:"💍";display:block;font-size:2.6rem;margin-bottom:8px}
+#card{border:2px solid #ff7ac3;box-shadow:0 0 18px #ff4fa399,0 0 60px #6a4cff66,inset 0 0 24px #ff4fa333}
+h1{font-family:Georgia,serif;font-style:italic}
+.f{position:fixed;bottom:-40px;pointer-events:none;color:#ff7ac3;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){.f{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="card"><h1>Will you marry me?</h1><button id="yes">Yes</button><button id="no">No</button></div>
+<div id="msg" role="status"></div>
+<div style="position:fixed;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom,0px));text-align:center;font:italic 600 .95rem Georgia,serif;color:#ffd1ea;text-shadow:0 0 10px #ff4fa3;pointer-events:none">Made by Ronnel Dimaano</div>
+<button id="again" hidden>Ulitin</button>
+<script>
+const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d'),R=Math.random;
+for(let i=0;i<28;i++){const s=document.createElement('span');s.className='f';s.textContent=i%3?'✦':'♥';s.style.cssText=`color:${['#ff2e63','#ff7ac3','#c56bff','#ffd36e'][i%4]};left:${R()*100}%;font-size:${8+R()*18}px;opacity:${.2+R()*.5};animation-duration:${9+R()*12}s;animation-delay:-${R()*20}s`;cv.after(s)}
+let W,H,P=[],rockets=[],on=false,timer,ac;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+
+function run(e){
+  e.preventDefault();
+  const b=$('no');
+  if(b.parentNode!==document.body){
+    const r=b.getBoundingClientRect(),gap=document.createElement('span');
+    gap.id='gap';gap.style.cssText=`display:inline-block;width:${r.width}px;margin:0 7px`;
+    b.before(gap);document.body.append(b);
+    b.style.cssText=`position:fixed;z-index:5;margin:0;left:${r.left}px;top:${r.top}px;transition:left .2s,top .2s`;
+    b.offsetWidth;
+  }
+  const w=b.offsetWidth,h=b.offsetHeight,px=parseFloat(b.style.left),py=parseFloat(b.style.top),y=$('yes').getBoundingClientRect();
+  let nx,ny,i=0;
+  do{nx=8+R()*Math.max(0,W-w-16);ny=8+R()*Math.max(0,H-h-60)}while((Math.hypot(nx-px,ny-py)<130||Math.hypot(nx-y.left,ny-y.top)<110)&&++i<40);
+  b.style.left=nx+'px';b.style.top=ny+'px';
+}
+['pointerenter','pointerdown','click'].forEach(t=>$('no').addEventListener(t,run));
+
+function boom(vol){
+  if(!ac)return;
+  const n=ac.sampleRate*.9,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<n;i++)a[i]=(R()*2-1)*Math.pow(1-i/n,3);
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=b;f.type='lowpass';f.frequency.value=500+R()*700;g.gain.value=vol;
+  s.connect(f).connect(g).connect(ac.destination);s.start();
+}
+function launch(tx,ty,type){
+  rockets.push({x:tx+(R()-.5)*80,y:H,sx:0,tx,ty,t:0,type,h:290+R()*100});
+}
+function explode(r){
+  const k=Math.min(W,H)/100,heart=r.type==='heart',ring=r.type==='ring';
+  const willow=r.type==='willow',star=r.type==='star',dbl=r.type==='double';
+  const n=heart||star?120:ring?70:dbl?140:150;
+  for(let i=0;i<n;i++){
+    const a=i/n*Math.PI*2;let vx,vy;
+    if(heart){vx=16*Math.sin(a)**3/16;vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16}
+    else if(star){const s=.45+.55*Math.pow(Math.abs(Math.cos(a*2.5)),3);vx=Math.cos(a-Math.PI/2)*s;vy=Math.sin(a-Math.PI/2)*s}
+    else{const even=ring||dbl,s=dbl?(i%2?1:.55):ring?1:Math.sqrt(R()),b=even?a:R()*Math.PI*2;vx=Math.cos(b)*s;vy=Math.sin(b)*s}
+    const sp=k*(heart?1.5:2);
+    P.push({x:r.x,y:r.y,vx:vx*sp,vy:vy*sp,life:1,d:willow?.004+R()*.003:.007+R()*.007,h:heart?335+R()*20:willow?38+R()*12:star?52:dbl?r.h+(i%2)*55:r.h+(i%3?0:60)+R()*30,g:heart||star?.012:willow?.055:.035});
+  }
+  boom(.25);
+}
+function frame(){
+  x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';x.lineCap='round';
+  rockets=rockets.filter(r=>{
+    r.t+=.025;const e=1-(1-r.t)**2,ox=r.x,oy=r.y;
+    r.x+=(r.tx-r.x)*.06;r.y=H+(r.ty-H)*e;
+    line(ox,oy,r.x,r.y,'#ffe9b0',2.5);
+    if(r.t>=1){explode(r);return false}return true;
+  });
+  P=P.filter(p=>{
+    const ox=p.x,oy=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=.965;p.vy=p.vy*.965+p.g;p.life-=p.d;
+    if(p.life<=0)return false;
+    const tw=p.life<.35&&R()<.4;
+    line(ox,oy,p.x,p.y,`hsla(${p.h},100%,${tw?90:60}%,${p.life})`,tw?3:2.2);
+    return true;
+  });
+  requestAnimationFrame(frame);
+}
+function line(a,b,c,d,col,w){x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}
+frame();
+
+function show(){
+  if(!on)return;
+  const t=['burst','burst','ring','double','willow','star','heart'][R()*7|0];
+  launch(W*(.15+R()*.7),H*(.18+R()*.35),t);
+  if(R()<.35)launch(W*(.1+R()*.8),H*(.2+R()*.4),'burst');
+  timer=setTimeout(show,450+R()*350);
+}
+$('yes').onclick=()=>{
+  try{ac=ac||new AudioContext();ac.resume()}catch(e){}
+  on=true;$('card').hidden=true;$('no').hidden=true;$('again').hidden=false;
+  $('msg').textContent='Yehey! I love you ❤️';
+  launch(W/2,H*.42,'heart');launch(W*.22,H*.3,'burst');launch(W*.78,H*.3,'burst');
+  timer=setTimeout(show,1100);
+};
+$('again').onclick=()=>{on=false;clearTimeout(timer);P=[];rockets=[];$('card').hidden=false;$('again').hidden=true;$('msg').textContent='';const b=$('no'),g=$('gap');if(g){g.replaceWith(b);b.style.cssText=''}b.hidden=false};
+addEventListener('pointerdown',e=>{if(on&&e.target===cv)launch(e.clientX,e.clientY,'burst')});
+</script>
+</body>
+</html>
