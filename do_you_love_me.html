@@ -37,13 +37,6 @@ h1{text-shadow:0 2px 0 #ffffff55}
 </style></head><body>
 <button id="mus" style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2">🔇 Music</button>
 <div style="position:fixed;left:14px;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-weight:700;font-size:.9rem;z-index:2">Made by Ronnel Dimaano</div>
-<details id="ed" style="position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:5;text-align:right;font-weight:700"><summary style="cursor:pointer;list-style:none">✏️ Edit</summary>
-<div style="display:grid;gap:8px;text-align:left;margin-top:8px;padding:14px;width:240px;background:var(--bg);border-radius:16px;box-shadow:0 10px 30px #0006">
-<label>Question <input id="eq" style="width:100%"></label>
-<label>Answer after Yes <input id="ea" style="width:100%"></label>
-<label>Color <input id="ec" type="color" value="#fddde6"></label>
-<label>Photo <input id="ep" type="file" accept="image/*" style="width:100%"></label>
-<label>Music <input id="em" type="file" accept="audio/*" style="width:100%"></label></div></details>
 <main id="ask"><div class="face">🐰🐻</div><h1>Do you love me?</h1>
 <div class="row"><button id="yes">Yes</button><button id="no">No</button></div></main>
 <div id="load" class="heart" hidden><svg viewBox="0 0 100 90" aria-label="Loading"><defs><radialGradient id="g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9bae"/><stop offset=".45" stop-color="#e81e4d"/><stop offset="1" stop-color="#8d0024"/></radialGradient></defs><path fill="url(#g)" d="M50 88C20 66 3 50 3 28C3 13 14 3 27 3c10 0 19 6 23 15C54 9 63 3 73 3c13 0 24 10 24 25c0 22-17 38-47 60z"/><ellipse cx="26" cy="21" rx="13" ry="7" transform="rotate(-35 26 21)" fill="#fff" opacity=".55"/></svg></div>
@@ -86,9 +79,4 @@ function fireworks(){if(calm)return;const c=document.createElement('canvas'),x=c
   p=p.filter(q=>q.l>0);for(const q of p){q.x+=q.u;q.y+=q.v;q.u*=.97;q.v=q.v*.97+.05;q.l-=.014;
    x.fillStyle=`hsla(${q.h},100%,55%,${Math.max(q.l,0)})`;x.beginPath();x.arc(q.x,q.y,2.5,0,6.283);x.fill()}
   requestAnimationFrame(draw)})()}
-$('eq').oninput=e=>document.querySelector('#ask h1').textContent=e.target.value||'Do you love me?';
-$('ea').oninput=e=>document.querySelector('#res h1').textContent=e.target.value||'I knew it 😍!';
-$('ec').oninput=e=>{const v=e.target.value,r=document.documentElement.style,l=[1,3,5].reduce((s,i,k)=>s+parseInt(v.substr(i,2),16)*[.3,.6,.1][k],0);r.setProperty('--bg',v);r.setProperty('--ink',l>128?'#2b1a22':'#fff')};
-$('ep').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);document.querySelectorAll('.face').forEach(d=>{const i=new Image();i.src=u;i.alt='';i.style.cssText='width:180px;height:180px;object-fit:cover;border-radius:24px';d.replaceChildren(i)})};
-$('em').onchange=e=>{const f=e.target.files[0];if(!f)return;if(timer){clearInterval(timer);if(song)song.pause();timer=0}song=new Audio(URL.createObjectURL(f));song.loop=true;started=true;play()};
 </script></body></html>
